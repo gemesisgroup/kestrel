@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.next/
+.turbo/
+.env
+*.log
+*.tsbuildinfo
+concepts/
+shots/
+AGENT_PROMPT.md
+PLAN.md

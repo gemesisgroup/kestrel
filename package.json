@@ -1,0 +1,27 @@
+{
+  "name": "kestrel",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.12.1",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "db:generate": "pnpm --filter @kestrel/db db:generate",
+    "db:migrate": "pnpm --filter @kestrel/db db:migrate",
+    "verify:rpc": "tsx scripts/verify-rpc.ts"
+  },
+  "dependencies": {
+    "@kestrel/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.5",
+    "dotenv": "^16.4.7",
+    "turbo": "^2.5.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

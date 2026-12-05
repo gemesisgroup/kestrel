@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" fill="none">
+  <defs>
+    <linearGradient id="barGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#22C55E" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="barRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="barGray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.12"/>
+    </linearGradient>
+    <style>
+      @keyframes glowPulse { 0%, 100% { opacity: 0.82; } 50% { opacity: 1; } }
+      .hl { animation: glowPulse 2.4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="340" rx="16" fill="#07090F"/>
+  <rect x="0.5" y="0.5" width="1199" height="339" rx="15.5" stroke="rgba(255,255,255,0.08)"/>
+
+  <!-- Left Panel: COPYABLE PRO -->
+  <rect x="24" y="24" width="564" height="292" rx="12" fill="#0B0E17" stroke="rgba(34,197,94,0.22)"/>
+  <text x="52" y="60" fill="#4ADE80" font-family="ui-monospace, monospace" font-size="12" letter-spacing="1.6">COPYABLE_PRO · 0x71c4…8f2a</text>
+  <text x="560" y="68" text-anchor="end" fill="#22C55E" font-family="ui-monospace, monospace" font-size="34" font-weight="700">93</text>
+  <text x="52" y="84" fill="#8A92A8" font-family="Inter, sans-serif" font-size="13">Disciplined swing trader · Avg LP $84.2K · Alpha survives +15s delay</text>
+
+  <!-- Bars Left -->
+  <rect x="78" y="138" width="76" height="122" rx="6" fill="url(#barGray)"/>
+  <text x="116" y="128" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="13" font-weight="600">+184%</text>
+  <text x="116" y="284" text-anchor="middle" fill="#8A92A8" font-family="ui-monospace, monospace" font-size="12">Raw 0s</text>
+
+  <rect x="200" y="144" width="76" height="116" rx="6" fill="url(#barGray)"/>
+  <text x="238" y="134" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="13" font-weight="600">+176%</text>
+  <text x="238" y="284" text-anchor="middle" fill="#8A92A8" font-family="ui-monospace, monospace" font-size="12">+5s</text>
+
+  <rect class="hl" x="322" y="150" width="76" height="110" rx="6" fill="url(#barGreen)"/>
+  <text x="360" y="140" text-anchor="middle" fill="#4ADE80" font-family="ui-monospace, monospace" font-size="14" font-weight="700">+168%</text>
+  <text x="360" y="284" text-anchor="middle" fill="#4ADE80" font-family="ui-monospace, monospace" font-size="12" font-weight="700">+15s</text>
+
+  <rect x="444" y="162" width="76" height="98" rx="6" fill="url(#barGray)"/>
+  <text x="482" y="152" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="13" font-weight="600">+149%</text>
+  <text x="482" y="284" text-anchor="middle" fill="#8A92A8" font-family="ui-monospace, monospace" font-size="12">+60s</text>
+
+  <!-- Right Panel: 0-BLOCK SNIPER -->
+  <rect x="612" y="24" width="564" height="292" rx="12" fill="#0B0E17" stroke="rgba(244,63,94,0.24)"/>
+  <text x="640" y="60" fill="#FB7185" font-family="ui-monospace, monospace" font-size="12" letter-spacing="1.6">0-BLOCK SNIPER · EXCLUDED</text>
+  <text x="1148" y="68" text-anchor="end" fill="#F43F5E" font-family="ui-monospace, monospace" font-size="34" font-weight="700">14</text>
+  <text x="640" y="84" fill="#8A92A8" font-family="Inter, sans-serif" font-size="13">Block-0 bundle bot · Raw PnL looks +412%, followers lose -24% at +15s</text>
+
+  <!-- Bars Right -->
+  <rect x="666" y="122" width="76" height="138" rx="6" fill="url(#barGray)"/>
+  <text x="704" y="112" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="13" font-weight="600">+412%</text>
+  <text x="704" y="284" text-anchor="middle" fill="#8A92A8" font-family="ui-monospace, monospace" font-size="12">Raw 0s</text>
+
+  <rect x="788" y="222" width="76" height="38" rx="6" fill="url(#barGray)"/>
+  <text x="826" y="212" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="13" font-weight="600">+38%</text>
+  <text x="826" y="284" text-anchor="middle" fill="#8A92A8" font-family="ui-monospace, monospace" font-size="12">+5s</text>
+
+  <rect class="hl" x="910" y="214" width="76" height="46" rx="6" fill="url(#barRed)"/>
+  <text x="948" y="204" text-anchor="middle" fill="#FB7185" font-family="ui-monospace, monospace" font-size="14" font-weight="700">-24%</text>
+  <text x="948" y="284" text-anchor="middle" fill="#FB7185" font-family="ui-monospace, monospace" font-size="12" font-weight="700">+15s</text>
+
+  <rect x="1032" y="188" width="76" height="72" rx="6" fill="url(#barRed)"/>
+  <text x="1070" y="178" text-anchor="middle" fill="#FB7185" font-family="ui-monospace, monospace" font-size="13" font-weight="600">-51%</text>
+  <text x="1070" y="284" text-anchor="middle" fill="#8A92A8" font-family="ui-monospace, monospace" font-size="12">+60s</text>
+</svg>

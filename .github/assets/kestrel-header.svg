@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="52%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.16"/>
+      <stop offset="42%" stop-color="#3B82F6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#050609" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#A7B0C8"/>
+    </linearGradient>
+    <filter id="glowG" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      @keyframes drift1 { 0% { transform: translate(0px, 0px); opacity: 0.4; } 50% { transform: translate(65px, -28px); opacity: 1; } 100% { transform: translate(130px, -56px); opacity: 0.2; } }
+      @keyframes drift2 { 0% { transform: translate(0px, 0px); opacity: 0.3; } 50% { transform: translate(55px, -24px); opacity: 0.95; } 100% { transform: translate(110px, -48px); opacity: 0.2; } }
+      @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+      .d1 { animation: drift1 5.5s ease-in-out infinite; }
+      .d2 { animation: drift2 6.8s ease-in-out infinite; }
+      .d3 { animation: drift1 7.4s ease-in-out infinite 1.2s; }
+      .d4 { animation: drift2 5.9s ease-in-out infinite 2.1s; }
+      .p { animation: pulse 2.2s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="#050609"/>
+  <rect width="1200" height="320" rx="18" fill="url(#bgGlow)"/>
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="17.5" stroke="rgba(255,255,255,0.09)"/>
+
+  <!-- Tilted Linear Insights isometric grid lines -->
+  <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+    <line x1="-40" y1="260" x2="620" y2="-20"/>
+    <line x1="120" y1="310" x2="860" y2="-10"/>
+    <line x1="300" y1="330" x2="1080" y2="0"/>
+    <line x1="520" y1="340" x2="1240" y2="35"/>
+    <line x1="760" y1="340" x2="1260" y2="125"/>
+  </g>
+
+  <!-- Animated signal dots -->
+  <g filter="url(#glowG)">
+    <circle class="d1" cx="190" cy="190" r="5" fill="#22C55E"/>
+    <circle class="d2" cx="290" cy="145" r="4" fill="#22C55E"/>
+    <circle class="d3" cx="440" cy="110" r="5.5" fill="#3B82F6"/>
+    <circle class="d4" cx="690" cy="95" r="4.5" fill="#22C55E"/>
+    <circle class="d1" cx="840" cy="135" r="5" fill="#3B82F6"/>
+    <circle class="d2" cx="950" cy="195" r="4" fill="#6366F1"/>
+    <circle class="d3" cx="120" cy="245" r="4.5" fill="#F43F5E"/>
+    <circle class="d4" cx="1010" cy="88" r="5" fill="#22C55E"/>
+  </g>
+
+  <!-- Live badge -->
+  <circle class="p" cx="464" cy="92" r="4" fill="#22C55E"/>
+  <text x="478" y="96" fill="#4ADE80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="2.2">KINETIQ ELYSIUM L2 · CHAIN 99901 · 100MS</text>
+
+  <!-- Monumental title -->
+  <text x="600" y="172" text-anchor="middle" fill="url(#titleGrad)" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="68" font-weight="700" letter-spacing="-2.5">Kestrel Insights</text>
+
+  <!-- Subtitle -->
+  <text x="600" y="216" text-anchor="middle" fill="#98A0B8" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="18">
+    Copy only what's real on Elysium 99901 · Deterministic +5s / +15s / +60s Copyable Alpha
+  </text>
+
+  <!-- Footer spec bar -->
+  <text x="600" y="274" text-anchor="middle" fill="#6B738A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.4">
+    ZERO-CUSTODY EIP-191 SIWE  ·  7-RULE ANTI-SCAM  ·  FRESH-WALLET GRAPH  ·  HYBRID ZOD LLM  ·  $KSTR
+  </text>
+</svg>

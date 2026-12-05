@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #050609;
+  --bg-surface: #0b0d14;
+  --bg-elevated: #11141f;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --ink-primary: #f4f6fb;
+  --ink-muted: #8a92a8;
+  --alpha-emerald: #22c55e;
+  --alpha-blue: #3b82f6;
+  --alpha-indigo: #6366f1;
+  --danger-rose: #f43f5e;
+}
+
+html,
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Linear Insights specular hairline glass */
+.linear-glass {
+  background: linear-gradient(180deg, rgba(19, 22, 33, 0.78) 0%, rgba(11, 13, 20, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.linear-hairline {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Silky GPU-composited reveal animations (0ms main-thread JS cost) */
+@keyframes kestrelFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.li-reveal {
+  animation: kestrelFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.li-delay-1 { animation-delay: 0.06s; }
+.li-delay-2 { animation-delay: 0.14s; }
+.li-delay-3 { animation-delay: 0.22s; }
+.li-delay-4 { animation-delay: 0.30s; }
