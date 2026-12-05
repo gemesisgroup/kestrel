@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowUpRight, Search, ShieldCheck, Sparkles, Zap } from 'lucide-react';
-import { InsightsFieldCanvas } from '@/components/InsightsFieldCanvas';
+import { InsightsWebGLHero } from '@/components/InsightsWebGLHero';
 import { useKestrelTier } from '@/components/Providers';
 import {
   apiFetch,
@@ -57,54 +57,58 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050609] text-[#F4F6FB]">
-      {/* LINEAR INSIGHTS ISOMETRIC 3D HERO */}
-      <section className="relative h-screen min-h-[760px] flex flex-col justify-end overflow-hidden pb-16 px-6">
-        <InsightsFieldCanvas className="absolute inset-0 w-full h-full pointer-events-none" />
+    <div className="min-h-screen bg-[#03040A] text-[#F4F6FB]">
+      {/* LINEAR INSIGHTS 3D MACRO WEBGL2 HERO */}
+      <section className="relative h-screen min-h-[760px] flex flex-col justify-end overflow-hidden pb-14 px-6">
+        <InsightsWebGLHero className="absolute inset-0 w-full h-full object-cover pointer-events-none" />
 
-        <div className="relative z-10 max-w-[820px] mx-auto w-full text-center space-y-6">
-          <div className="li-reveal li-delay-1 inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.16em] uppercase text-emerald-400/90">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            KINETIQ ELYSIUM L2 · CHAIN 99901 · 100MS BLOCKS
-          </div>
+        {/* Soft bottom & top pitch-navy feathering so type sits on pure #03040A */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(3,4,10,0.55) 0%, rgba(3,4,10,0.0) 18%, rgba(3,4,10,0.0) 56%, rgba(3,4,10,0.88) 78%, rgba(3,4,10,1) 96%)',
+          }}
+        />
 
-          <h1 className="li-reveal li-delay-2 text-[clamp(2.9rem,6vw,5rem)] font-semibold tracking-[-0.04em] leading-[0.98] bg-gradient-to-b from-white via-white to-white/65 bg-clip-text text-transparent">
+        <div className="relative z-10 max-w-[780px] mx-auto w-full text-center space-y-5">
+          <h1 className="li-reveal li-delay-1 text-[clamp(2.9rem,5.5vw,4.5rem)] font-semibold tracking-[-0.038em] leading-[1.02] text-white">
             Kestrel Insights
           </h1>
 
-          <p className="li-reveal li-delay-3 max-w-[520px] mx-auto text-[16px] leading-[1.6] text-[#98A0B8]">
-            Copy only what&apos;s real on Elysium 99901. Paste any wallet for instant{' '}
-            <span className="text-white">+5s / +15s / +60s Copyable Alpha</span> X-Ray.
+          <p className="li-reveal li-delay-2 max-w-[490px] mx-auto text-[16px] leading-[1.55] text-[#9EA5BC]">
+            Take the guesswork out of Elysium 99901 smart money with real-time{' '}
+            <span className="text-white">+5s / +15s / +60s Copyable Alpha</span>.
           </p>
 
           {/* Instant 0-Click Wallet X-Ray Command Bar */}
-          <form onSubmit={handleXRay} className="li-reveal li-delay-4 max-w-[620px] mx-auto pt-2">
-            <div className="linear-glass rounded-2xl p-2 flex items-center gap-3 shadow-[0_20px_70px_rgba(0,0,0,0.65)] focus-within:border-emerald-400/45 transition-colors">
-              <Search className="w-4 h-4 text-[#8A92A8] ml-3 shrink-0" />
+          <form onSubmit={handleXRay} className="li-reveal li-delay-3 max-w-[560px] mx-auto pt-2">
+            <div className="rounded-xl bg-[#090B14]/85 border border-white/[0.11] backdrop-blur-xl p-1.5 flex items-center gap-2.5 shadow-[0_24px_80px_rgba(0,0,0,0.8)] focus-within:border-white/30 transition-colors">
+              <Search className="w-4 h-4 text-[#7D859E] ml-3 shrink-0" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Paste any 0x Elysium 99901 wallet..."
-                className="flex-1 bg-transparent text-[14px] font-mono text-white placeholder:text-[#6B738A] focus:outline-none py-2"
+                className="flex-1 bg-transparent text-[13.5px] font-mono text-white placeholder:text-[#666E85] focus:outline-none py-2"
               />
               <button
                 type="submit"
-                className="h-[38px] px-5 rounded-xl bg-white text-[#050609] hover:bg-emerald-400 text-[13px] font-semibold transition-all duration-200 inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                className="h-[36px] px-4 rounded-lg bg-white text-[#03040A] hover:bg-white/90 text-[12.5px] font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer shrink-0"
               >
                 X-Ray
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {/* 3 Clickable Live Wallet Examples */}
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-4 text-[11px] font-mono">
-              <span className="text-[#6B738A] uppercase tracking-[0.12em]">Try live:</span>
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-3.5 text-[11px] font-mono">
+              <span className="text-[#666E85] uppercase tracking-[0.12em]">Try live:</span>
               {QUICK_EXAMPLES.map((ex) => (
                 <Link
                   key={ex.address}
                   href={`/wallet/${ex.address}`}
-                  className="inline-flex items-center gap-2 text-[#A7AFC6] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 text-[#9EA5BC] hover:text-white transition-colors"
                 >
                   <span>{shortAddr(ex.address)}</span>
                   <span className={ex.tone}>{ex.tag}</span>

@@ -10,7 +10,7 @@ import { DEV_BYPASS_UI, shortAddr } from '@/lib/api';
 const NAV_ITEMS = [
   { href: '/', label: 'X-Ray' },
   { href: '/terminal', label: 'Terminal' },
-  { href: '/graph/0x71c49a20b3e7f8c1d4a5b6c7d8e9f01234568f2a', label: 'Funding Graph' },
+  { href: '/graph/0x71c49a20b3e7f8c1d4a5b6c7d8e9f01234568f2a', label: 'Graph' },
   { href: '/dev', label: 'DEV Mode' },
   { href: '/api-hub', label: 'API Hub' },
 ];
@@ -26,15 +26,14 @@ export function Navbar() {
 
   return (
     <header className="fixed top-4 inset-x-0 z-50 px-4 pointer-events-none">
-      <div className="pointer-events-auto max-w-[1160px] mx-auto h-[52px] rounded-xl linear-glass px-4 flex items-center justify-between gap-4 shadow-[0_12px_40px_rgba(0,0,0,0.45)]">
+      <div className="pointer-events-auto max-w-[860px] mx-auto h-[48px] rounded-[14px] bg-[#080910]/78 border border-white/[0.11] backdrop-blur-xl px-4 flex items-center justify-between gap-4 shadow-[0_14px_44px_rgba(0,0,0,0.6)]">
         {/* Brand */}
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="9.5" stroke="rgba(255,255,255,0.85)" strokeWidth="1.5" />
-            <path d="M5 14L12 5L14.5 11L19 8.5L12 19L9.8 13.2L5 14Z" fill="#22C55E" />
+        <Link href="/" className="flex items-center gap-2 shrink-0 group">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" stroke="rgba(255,255,255,0.9)" strokeWidth="1.6" />
+            <path d="M5 14L12 5L14.5 11L19 8.5L12 19L9.8 13.2L5 14Z" fill="#FFFFFF" />
           </svg>
-          <span className="text-[14px] font-semibold tracking-[-0.02em] text-white">KESTREL</span>
-          <span className="hidden sm:inline text-[11px] font-mono text-[#8A92A8]">99901</span>
+          <span className="text-[13.5px] font-semibold tracking-[-0.02em] text-white">Kestrel</span>
         </Link>
 
         {/* Center Navigation */}
@@ -49,7 +48,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={`transition-colors duration-200 ${
-                  active ? 'text-white font-medium' : 'text-[#8A92A8] hover:text-white'
+                  active ? 'text-white font-medium' : 'text-[#9299AE] hover:text-white'
                 }`}
               >
                 {item.label}
@@ -58,32 +57,24 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: Dev Tier Switcher + Non-Custodial Wallet Connect */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        {/* Right: Compact Tier Switch + Crisp White CTA */}
+        <div className="flex items-center gap-2 shrink-0">
           {DEV_BYPASS_UI && (
-            <div className="hidden sm:flex items-center rounded-lg bg-white/[0.04] border border-white/[0.08] p-0.5 text-[10px] font-mono">
-              {TIERS.map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => setTier(t)}
-                  className={`px-2 py-1 rounded-md transition-all cursor-pointer ${
-                    tier === t
-                      ? 'bg-emerald-500/20 text-emerald-300 font-semibold'
-                      : 'text-[#8A92A8] hover:text-white'
-                  }`}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
+            <button
+              type="button"
+              onClick={() => setTier(TIERS[(TIERS.indexOf(tier) + 1) % TIERS.length])}
+              title="Click to cycle dev $KSTR tier"
+              className="h-[30px] px-2.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.08] text-[11px] font-mono text-[#C8CEE0] transition-colors cursor-pointer"
+            >
+              {tier}
+            </button>
           )}
 
           {isConnected && address ? (
             <button
               type="button"
               onClick={() => disconnect()}
-              className="h-[32px] px-3 rounded-lg bg-white/[0.08] hover:bg-white/[0.14] text-[12px] font-mono text-white transition-colors cursor-pointer"
+              className="h-[30px] px-3 rounded-lg bg-white/[0.1] hover:bg-white/[0.16] text-[12px] font-mono text-white transition-colors cursor-pointer"
             >
               {shortAddr(address)}
             </button>
@@ -91,9 +82,9 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => connectors[0] && connect({ connector: connectors[0] })}
-              className="h-[32px] px-3.5 rounded-lg bg-white text-[#050609] hover:bg-emerald-400 text-[12px] font-semibold transition-colors duration-200 cursor-pointer"
+              className="h-[30px] px-3.5 rounded-lg bg-white text-[#05060B] hover:bg-white/90 text-[12px] font-semibold transition-colors cursor-pointer"
             >
-              Connect
+              Launch
             </button>
           )}
         </div>
