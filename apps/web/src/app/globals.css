@@ -1,49 +1,95 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "naNSuperX";
+  src: url("/fonts/NaNSuperX.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "polar";
+  src: url("/fonts/FTPolar-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "polarMono";
+  src: url("/fonts/FTPolarMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "polarMono";
+  src: url("/fonts/FTPolarMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --bg-obsidian: #050609;
-  --bg-surface: #0b0d14;
-  --bg-elevated: #11141f;
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --ink-primary: #f4f6fb;
-  --ink-muted: #8a92a8;
-  --alpha-emerald: #22c55e;
-  --alpha-blue: #3b82f6;
-  --alpha-indigo: #6366f1;
-  --danger-rose: #f43f5e;
+  --spade-forest: #18280e;
+  --spade-deep: #090f05;
+  --spade-lime: #b2eb76;
+  --spade-lime-dark: #3f7308;
+  --spade-mist: #f4faed;
+  --spade-sage: #b3c5a0;
+  --spade-muted-code: #4a5b38;
+  --spade-ink: #101828;
 }
 
 html,
 body {
-  background-color: var(--bg-obsidian);
-  color: var(--ink-primary);
+  background-color: #ffffff;
+  color: #101828;
+  font-family: "polar", -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
 }
 
+.font-display {
+  font-family: "naNSuperX", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono {
+  font-family: "polarMono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Linear Insights specular hairline glass */
 .linear-glass {
-  background: linear-gradient(180deg, rgba(19, 22, 33, 0.78) 0%, rgba(11, 13, 20, 0.88) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.085);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #13210b;
+  border: 1px solid rgba(178, 235, 118, 0.16);
 }
 
-.linear-hairline {
-  border-color: rgba(255, 255, 255, 0.08);
+/* Smooth infinite vertical JSON transaction stream (Spade signature) */
+@keyframes spadeJsonScroll {
+  0% {
+    transform: translate3d(0, 0%, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
 }
 
-/* Silky GPU-composited reveal animations (0ms main-thread JS cost) */
-@keyframes kestrelFadeUp {
+.spade-json-stream {
+  animation: spadeJsonScroll 34s linear infinite;
+  will-change: transform;
+}
+
+@keyframes spadeFadeUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate3d(0, 16px, 0);
   }
   to {
     opacity: 1;
@@ -52,9 +98,8 @@ body {
 }
 
 .li-reveal {
-  animation: kestrelFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: spadeFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.li-delay-1 { animation-delay: 0.06s; }
-.li-delay-2 { animation-delay: 0.14s; }
-.li-delay-3 { animation-delay: 0.22s; }
-.li-delay-4 { animation-delay: 0.30s; }
+.li-delay-1 { animation-delay: 0.05s; }
+.li-delay-2 { animation-delay: 0.12s; }
+.li-delay-3 { animation-delay: 0.2s; }
